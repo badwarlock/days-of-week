@@ -51,12 +51,15 @@ function DaysOfWeekForm() {
     DAYS_OF_WEEK.map(() => ({}))
   )
 
-  const mutations = DAYS_OF_WEEK.map((day) =>
-    useMutation({
-      mutationKey: ['submitDay', day.id],
-      mutationFn: submitDayData,
-    })
-  )
+  const mutations = [
+    useMutation({ mutationKey: ['submitDay', 0], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 1], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 2], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 3], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 4], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 5], mutationFn: submitDayData }),
+    useMutation({ mutationKey: ['submitDay', 6], mutationFn: submitDayData }),
+  ]
 
   const handleFieldChange = (dayIndex, field, value) => {
     setDaysData(prev => prev.map((day, idx) =>
