@@ -186,7 +186,7 @@ function DaysOfWeekForm() {
                 )}
               </div>
 
-              <div style={{ marginBottom: '0' }}>
+              <div style={{ marginBottom: mutation.isError ? '15px' : '0' }}>
                 <label style={{ display: 'block', marginBottom: '6px', fontWeight: 'bold', fontSize: '14px' }}>
                   Описание:
                 </label>
@@ -211,6 +211,27 @@ function DaysOfWeekForm() {
                   </div>
                 )}
               </div>
+
+              {mutation.isError && (
+                <button
+                  type="button"
+                  onClick={() => mutation.mutate(dayData)}
+                  disabled={mutation.isPending}
+                  style={{
+                    padding: '10px 20px',
+                    fontSize: '14px',
+                    fontWeight: 'bold',
+                    color: 'white',
+                    backgroundColor: mutation.isPending ? '#999' : '#dc3545',
+                    border: 'none',
+                    borderRadius: '4px',
+                    cursor: mutation.isPending ? 'not-allowed' : 'pointer',
+                    width: '100%'
+                  }}
+                >
+                  {mutation.isPending ? 'Отправка...' : 'Попробовать снова'}
+                </button>
+              )}
             </div>
           )
         })}
